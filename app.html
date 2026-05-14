@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MindFit Loop – Behavior & Fitness Intelligence System</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="mouse-glow"></div>
+  <canvas id="particles"></canvas>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        MindFit<span class="accent">Loop</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#impact">Impact</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="./index.html" class="nav-btn secondary" id="loginBtn">Login</a>
+        <a href="#" class="nav-btn primary" id="logoutBtn" style="display:none;">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HEADER / HERO
+  ============================================================ -->
+  <header class="hero">
+
+  <div class="hero-bg-grid"></div>
+
+  <div class="hero-content center">
+
+    <!-- LOGO -->
+    <img src="logo.png" alt="MindFit Loop Logo" class="hero-logo"/>
+
+    <!-- TITLE -->
+    <h1 class="hero-title">MindFit <span class="accent">Loop</span></h1>
+
+    <!-- SUBTITLE -->
+    <p class="hero-sub">Behavior & Fitness Intelligence System</p>
+
+    <!-- TAGLINES -->
+    <div class="hero-tags">
+      <div class="tag">
+        💚 Healthy Minds<br/>Better Lives<hl/>
+      </div>
+      <div class="tag">
+        📘 Educate<br/>Empower
+      </div>
+      <div class="tag">
+        🌿 Choose Better<br/>Live Better
+      </div>
+    </div>
+
+    <!-- SDG BADGES -->
+    <div class="hero-badge">SDG 3 · SDG 4 · SDG 12</div>
+
+  </div>
+  <div class="hero-cta">
+  <button class="cta-main" onclick="scrollToInput()">
+    Start Analysis →
+  </button>
+</div>
+
+</header>
+
+
+  <main class="container">
+
+    <!-- ============================================================
+         ABOUT SECTION
+    ============================================================ -->
+    <section class="page-section" id="about">
+      <div class="section-label">About</div>
+      <h2 class="section-title">What MindFit Loop Does</h2>
+      <p class="section-desc">
+        MindFit Loop translates your daily habits into actionable health intelligence. It connects sleep, screen time, exercise, mood, and nutrition to personalized insights and progress recommendations.
+      </p>
+    </section>
+
+    <!-- ============================================================
+         FEATURES SECTION
+    ============================================================ -->
+    <section class="page-section" id="features">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Why users choose MindFit Loop</h2>
+      <div class="feature-grid">
+        <div class="card">
+          <h3>Behavior Analytics</h3>
+          <p>Track routines and reveal habit loops that impact your energy, mood, and fitness.</p>
+        </div>
+        <div class="card">
+          <h3>Risk Detection</h3>
+          <p>Get an instant lifestyle risk report and know which habits need attention.</p>
+        </div>
+        <div class="card">
+          <h3>Smart Planning</h3>
+          <p>Receive routine suggestions and a fitness plan tailored to your current health score.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INPUT FORM SECTION
+    ============================================================ -->
+    <section class="card form-card" id="inputSection">
+      <div class="section-label">Step 01</div>
+      <h2 class="section-title">Your Daily Habits</h2>
+      <p class="section-desc">Fill in your average daily inputs to generate your health intelligence report.</p>
+
+      <div class="form-grid">
+
+        <!-- Sleep Hours -->
+        <div class="form-group">
+          <label for="sleep">
+            <span class="form-icon">🌙</span>
+            Sleep Hours <span class="form-hint">(per night)</span>
+          </label>
+          <div class="slider-wrap">
+            <input type="range" id="sleep" min="0" max="12" step="0.5" value="6" oninput="updateSlider('sleep','sleepVal')" />
+            <span class="slider-val" id="sleepVal">6 hrs</span>
+          </div>
+        </div>
+
+        <!-- Screen Time -->
+        <div class="form-group">
+          <label for="screen">
+            <span class="form-icon">📱</span>
+            Screen Time <span class="form-hint">(hours/day)</span>
+          </label>
+          <div class="slider-wrap">
+            <input type="range" id="screen" min="0" max="16" step="0.5" value="6" oninput="updateSlider('screen','screenVal')" />
+            <span class="slider-val" id="screenVal">6 hrs</span>
+          </div>
+        </div>
+
+        <!-- Exercise Days -->
+        <div class="form-group">
+          <label for="exercise">
+            <span class="form-icon">🏃</span>
+            Exercise <span class="form-hint">(days/week)</span>
+          </label>
+          <div class="slider-wrap">
+            <input type="range" id="exercise" min="0" max="7" step="1" value="2" oninput="updateSlider('exercise','exerciseVal')" />
+            <span class="slider-val" id="exerciseVal">2 days</span>
+          </div>
+        </div>
+
+        <!-- Mood -->
+        <div class="form-group">
+          <label>
+            <span class="form-icon">😊</span>
+            Mood Level
+          </label>
+          <div class="btn-group" id="moodGroup">
+            <button class="choice-btn active" data-val="low" onclick="selectChoice('moodGroup',this)">😔 Low</button>
+            <button class="choice-btn" data-val="medium" onclick="selectChoice('moodGroup',this)">😐 Medium</button>
+            <button class="choice-btn" data-val="high" onclick="selectChoice('moodGroup',this)">😄 High</button>
+          </div>
+        </div>
+
+        <!-- Food Type -->
+        <div class="form-group">
+          <label>
+            <span class="form-icon">🍎</span>
+            Primary Food Type
+          </label>
+          <div class="btn-group" id="foodGroup">
+            <button class="choice-btn" data-val="healthy" onclick="selectChoice('foodGroup',this)">🥗 Healthy</button>
+            <button class="choice-btn active" data-val="junk" onclick="selectChoice('foodGroup',this)">🍔 Junk</button>
+          </div>
+        </div>
+
+        <!-- Routine Duration -->
+        <div class="form-group full-width">
+          <label>
+            <span class="form-icon">📅</span>
+            Routine Plan Duration
+          </label>
+          <div class="duration-wrap">
+            <div class="btn-group" id="durTypeGroup">
+              <button class="choice-btn active" data-val="days" onclick="selectChoice('durTypeGroup',this); toggleDurLabel()">Days</button>
+              <button class="choice-btn" data-val="months" onclick="selectChoice('durTypeGroup',this); toggleDurLabel()">Months</button>
+            </div>
+            <div class="slider-wrap" style="flex:1">
+              <input type="range" id="duration" min="1" max="30" step="1" value="7" oninput="updateSlider('duration','durationVal')" />
+              <span class="slider-val" id="durationVal">7 days</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="cta-btn" onclick="analyze()">
+        <span>Generate Intelligence Report</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- ============================================================
+         DASHBOARD OUTPUT (hidden until analysis)
+    ============================================================ -->
+    <div id="dashboard" class="dashboard hidden">
+      <div class="card ai-coach-card">
+  <div class="section-label">AI Health Coach</div>
+  <h3 class="card-title">Personal AI Insight</h3>
+
+  <div id="aiCoachMessage" class="ai-message">
+    Your personalized insight appears here...
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-label">Health Analytics</div>
+  <h3 class="card-title">Dynamic Health Meter</h3>
+
+  <div class="meter">
+    <span>Mental Health</span>
+    <div class="meter-bar">
+      <div id="mentalBar" class="meter-fill"></div>
+    </div>
+  </div>
+
+  <div class="meter">
+    <span>Fitness</span>
+    <div class="meter-bar">
+      <div id="fitnessBar" class="meter-fill"></div>
+    </div>
+  </div>
+
+  <div class="meter">
+    <span>Sleep Quality</span>
+    <div class="meter-bar">
+      <div id="sleepBar" class="meter-fill"></div>
+    </div>
+  </div>
+
+  <div class="meter">
+    <span>Productivity</span>
+    <div class="meter-bar">
+      <div id="productivityBar" class="meter-fill"></div>
+    </div>
+  </div>
+</div>
+
+<div class="card streak-card">
+
+  <div class="section-label">
+    Achievement System
+  </div>
+
+  <h3 class="card-title">
+    Daily Streak
+  </h3>
+
+  <div class="streak-number">
+    🔥 0 Day Consistency
+  </div>
+
+  <div class="badge-wrap">
+
+    <div class="badge">
+      🏆 Healthy Sleeper
+    </div>
+
+    <div class="badge">
+      ⚡ Fitness Starter
+    </div>
+
+    <div class="badge">
+      🧠 Mind Balance
+    </div>
+
+  </div>
+
+</div>
+
+      <!-- Row 1: Score + Risk + Loop -->
+      <div class="dash-row three-col">
+
+        <!-- Health Score -->
+        <div class="card result-card score-card">
+          <div class="section-label">Health Intelligence</div>
+          <h3 class="card-title">Health Score</h3>
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+            </svg>
+            <div class="score-center">
+              <span class="score-num" id="scoreNum">--</span>
+              <span class="score-label">/ 100</span>
+            </div>
+          </div>
+          <div class="score-grade" id="scoreGrade">–</div>
+        </div>
+
+        <!-- Risk Level -->
+        <div class="card result-card risk-card">
+          <div class="section-label">Risk Detection</div>
+          <h3 class="card-title">Risk Level</h3>
+          <div class="risk-display" id="riskDisplay">
+            <div class="risk-icon" id="riskIcon">⚠️</div>
+            <div class="risk-badge" id="riskBadge">–</div>
+          </div>
+          <p class="risk-note" id="riskNote">–</p>
+        </div>
+
+        <!-- Habit Loop -->
+        <div class="card result-card loop-card">
+          <div class="section-label">Pattern Analysis</div>
+          <h3 class="card-title">Habit Loop</h3>
+          <div class="loop-display" id="loopDisplay">
+            <div class="loop-icon" id="loopIcon">🔄</div>
+            <p class="loop-text" id="loopText">–</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Prediction + Insight -->
+      <div class="dash-row two-col">
+
+        <!-- Prediction -->
+        <div class="card result-card">
+          <div class="section-label">Future Prediction</div>
+          <h3 class="card-title">What Lies Ahead</h3>
+          <div class="prediction-box" id="predictionBox">
+            <span class="pred-icon">🔮</span>
+            <p id="predText">–</p>
+          </div>
+        </div>
+
+        <!-- Insight -->
+        <div class="card result-card">
+          <div class="section-label">Why This Is Happening</div>
+          <h3 class="card-title">Behavioral Insight</h3>
+          <div class="insight-box" id="insightBox">
+            <span class="insight-icon">💡</span>
+            <p id="insightText">–</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 3: Suggestions + Fitness -->
+      <div class="dash-row two-col">
+
+        <!-- Smart Suggestions -->
+        <div class="card result-card">
+          <div class="section-label">Smart Suggestions</div>
+          <h3 class="card-title">Improvement Actions</h3>
+          <ul class="suggestion-list" id="suggestionList">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+
+        <!-- Fitness Module -->
+         <div class="card productivity-card">
+
+  <div class="section-label">
+    Productivity Intelligence
+  </div>
+
+  <h3 class="card-title">
+    Daily Productivity Analysis
+  </h3>
+
+  <div class="productivity-grid">
+
+    <div class="prod-box">
+      <span class="prod-value" id="focusScore">0%</span>
+      <span class="prod-label">Focus</span>
+    </div>
+
+    <div class="prod-box">
+      <span class="prod-value" id="energyScore">0%</span>
+      <span class="prod-label">Energy</span>
+    </div>
+
+    <div class="prod-box">
+      <span class="prod-value" id="motivationScore">0%</span>
+      <span class="prod-label">Motivation</span>
+    </div>
+
+    <div class="prod-box">
+      <span class="prod-value" id="burnoutScore">0%</span>
+      <span class="prod-label">Burnout Risk</span>
+    </div>
+
+  </div>
+
+</div>
+        <div class="card result-card fitness-card">
+          <div class="section-label">Fitness Module</div>
+          <h3 class="card-title">Workout Recommendation</h3>
+          <div class="fitness-display">
+            <div class="fitness-score-wrap">
+              <span class="fitness-score-num" id="fitnessScore">–</span>
+              <span class="fitness-score-lbl">Fitness Readiness</span>
+            </div>
+            <div class="workout-badge" id="workoutBadge">–</div>
+          </div>
+          <p class="fitness-desc" id="fitnessDesc">–</p>
+        </div>
+
+      </div>
+
+      <!-- Row 4: Smart Routine Planner -->
+      <div class="card result-card routine-card">
+        <div class="section-label">Personalized Routine Plan ✨</div>
+        <h3 class="card-title" id="routineTitle">Smart Daily Routine</h3>
+        <div class="routine-grid" id="routineGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Re-analyze button -->
+      <div class="reanalyze-wrap">
+        <button class="cta-btn secondary" onclick="scrollToForm()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Update Inputs</span>
+        </button>
+      </div>
+
+    </div><!-- /dashboard -->
+
+    <!-- ============================================================
+         SDG IMPACT SECTION
+    ============================================================ -->
+    <section class="sdg-section page-section" id="impact">
+      <div class="section-label center">Impact</div>
+      <h2 class="section-title center">Global Impact</h2>
+      <p class="section-desc center">MindFit Loop is designed with the United Nations Sustainable Development Goals at its core.</p>
+
+      <div class="sdg-grid">
+
+        <div class="sdg-card sdg3">
+          <div class="sdg-number">SDG 3</div>
+          <div class="sdg-name">Good Health &amp; Well-being</div>
+          <div class="sdg-icon">🏥</div>
+          <ul class="sdg-list">
+            <li>Promotes consistent healthy daily habits</li>
+            <li>Detects early patterns of lifestyle risk</li>
+            <li>Encourages adequate sleep &amp; physical activity</li>
+            <li>Tracks mood to support mental health awareness</li>
+          </ul>
+        </div>
+
+        <div class="sdg-card sdg4">
+          <div class="sdg-number">SDG 4</div>
+          <div class="sdg-name">Quality Education</div>
+          <div class="sdg-icon">📚</div>
+          <ul class="sdg-list">
+            <li>Educates users on behavioral cause &amp; effect</li>
+            <li>Provides data-driven insights into daily habits</li>
+            <li>Explains <em>why</em> habits form and how to break them</li>
+            <li>Raises awareness of digital wellness issues</li>
+          </ul>
+        </div>
+
+        <div class="sdg-card sdg12">
+          <div class="sdg-number">SDG 12</div>
+          <div class="sdg-name">Responsible Consumption</div>
+          <div class="sdg-icon">♻️</div>
+          <ul class="sdg-list">
+            <li>Promotes mindful &amp; healthy eating habits</li>
+            <li>Discourages excessive junk food consumption</li>
+            <li>Reduces screen time overconsumption</li>
+            <li>Encourages a balanced, sustainable lifestyle</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT SECTION
+    ============================================================ -->
+    <section class="page-section" id="contact">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-desc">
+        Have a question or want to share feedback? Reach the MindFit Loop team at
+        <a href="mailto:hello@mindfitloop.com" class="accent">hello@mindfitloop.com</a>.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-brand">MindFit <span class="accent">Loop</span></span>
+      <span class="footer-copy">Foundations of Computing Project · SDG 3 · SDG 4 · SDG 12</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- ============================================================
+     AI CHATBOT
+============================================================ -->
+
+<div class="chatbot-widget" id="chatbotWidget">
+  <button class="chatbot-toggle" onclick="toggleChatbot()">🤖</button>
+
+  <div class="chatbot-panel" id="chatbotPanel">
+    <div class="chatbot-header">
+      <div>
+        <h3>MindFit AI</h3>
+        <p>Personal wellness assistant</p>
+      </div>
+
+      <div class="chatbot-head-actions">
+        <button onclick="clearChat()">↺</button>
+        <button onclick="toggleChatbot()">×</button>
+      </div>
+    </div>
+
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="bot-msg">
+        👋 Hi! I’m MindFit AI. I can explain your report, suggest improvements, and analyze your current inputs.
+      </div>
+
+      <div class="quick-replies">
+        <button onclick="quickAsk('Analyze my current inputs')">Analyze Me</button>
+        <button onclick="quickAsk('How can I improve my health score?')">Improve Score</button>
+        <button onclick="quickAsk('Create a simple routine')">Routine</button>
+        <button onclick="quickAsk('Explain SDG impact')">SDG</button>
+      </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator">
+      MindFit AI is thinking<span>.</span><span>.</span><span>.</span>
+    </div>
+
+    <div class="chatbot-input">
+      <input
+        type="text"
+        id="chatbotInput"
+        placeholder="Ask your doubt..."
+        onkeydown="handleChatKey(event)"
+      >
+      <button onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+  
+</body>
+</html>

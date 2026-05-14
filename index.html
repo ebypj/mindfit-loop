@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MindFit Loop — Behavior & Fitness Intelligence System. Login to your account." />
+  <title>MindFit Loop — Login</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       PARTICLE CANVAS (moving background)
+  ════════════════════════════════════════════ -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 1: SPLASH SCREEN
+  ════════════════════════════════════════════ -->
+  <section id="splash-screen" class="stage stage--active" aria-label="Loading screen">
+    <div class="splash__logo-wrap">
+      <!-- Glow ring behind logo -->
+      <div class="splash__glow" aria-hidden="true"></div>
+      <!-- Swap src with your actual logo.png — file now included in folder -->
+      <img
+        id="splash-logo"
+        class="splash__logo"
+        src="logo.png"
+        alt="MindFit Loop logo"
+        onerror="this.style.display='none'; document.getElementById('splash-fallback').style.display='flex';"
+      />
+      <!-- Fallback SVG if logo.png is missing — approximates brand logo -->
+      <div id="splash-fallback" class="splash__fallback" style="display:none;" aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" width="96" height="96">
+          <!-- Infinity base -->
+          <path d="M18 56 C18 44 28 40 38 48 L48 56 L58 64 C68 72 78 68 78 56 C78 44 68 40 58 48 L48 56 L38 64 C28 72 18 68 18 56Z"
+                stroke="url(#infGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Brain left -->
+          <circle cx="30" cy="52" r="7" fill="#3b82f6" opacity="0.85"/>
+          <path d="M25 49 Q28 44 33 47" stroke="#60a5fa" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- Human center -->
+          <circle cx="48" cy="32" r="5" fill="white" opacity="0.95"/>
+          <path d="M44 40 L48 54 L52 40" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M41 43 L55 43" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Runner right -->
+          <circle cx="66" cy="50" r="4" fill="white" opacity="0.8"/>
+          <path d="M62 57 L66 64 L70 57" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Green circular arrow top -->
+          <path d="M44 20 A10 10 0 1 1 52 20" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <polygon points="52,17 56,21 50,22" fill="#4ade80"/>
+          <defs>
+            <linearGradient id="infGrad" x1="0" y1="0" x2="96" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="50%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 2: TRANSITION SCREEN
+  ════════════════════════════════════════════ -->
+  <section id="transition-screen" class="stage" aria-label="Brand introduction" aria-hidden="true">
+    <div class="transition__content">
+      <p class="transition__eyebrow" aria-hidden="true">Welcome to</p>
+      <h1 class="transition__brand">MindFit Loop</h1>
+      <p class="transition__tagline">Behavior &amp; Fitness Intelligence System</p>
+      <div class="transition__bar" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 3: LOGIN SCREEN
+  ════════════════════════════════════════════ -->
+  <section id="login-screen" class="stage" aria-label="Login" aria-hidden="true">
+    <div class="login__card" role="main">
+
+
+      <!-- Card header -->
+      <header class="login__header">
+        <!-- Real logo — black bg removed via mix-blend-mode in CSS -->
+        <div class="login__logo-mini" aria-hidden="true">
+          <img src="logo.png?v=1777878234" alt="MindFit Loop" width="72" height="72"
+               onerror="this.style.display='none'" />
+        </div>
+        <h2 class="login__title">Welcome back</h2>
+        <p class="login__subtitle">Sign in to your MindFit Loop account</p>
+      </header>
+
+
+      <!-- Login form -->
+      <form id="login-form" class="login__form" novalidate autocomplete="on">
+
+        <!-- Email field -->
+        <div class="form__group" id="group-email">
+          <label class="form__label" for="email">Email address</label>
+          <div class="form__input-wrap">
+            <span class="form__icon" aria-hidden="true">
+              <!-- Email icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="form__input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+              aria-describedby="email-error"
+            />
+          </div>
+          <span class="form__error" id="email-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Password field -->
+        <div class="form__group" id="group-password">
+          <label class="form__label" for="password">Password</label>
+          <div class="form__input-wrap">
+            <span class="form__icon" aria-hidden="true">
+              <!-- Lock icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="form__input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              aria-describedby="password-error"
+            />
+            <!-- Toggle password visibility -->
+            <button
+              type="button"
+              id="toggle-password"
+              class="form__eye-btn"
+              aria-label="Toggle password visibility"
+            >
+              <svg id="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12S5 5 12 5s11 7 11 7-4 7-11 7S1 12 1 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <span class="form__error" id="password-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Remember me + Forgot -->
+        <div class="login__meta">
+          <label class="login__remember" for="remember">
+            <input type="checkbox" id="remember" name="remember" />
+            <span class="login__check-box" aria-hidden="true"></span>
+            Remember me
+          </label>
+          <button type="button" class="login__forgot" id="forgot-btn">Forgot password?</button>
+        </div>
+
+        <!-- General error message -->
+        <div class="form__general-error" id="general-error" role="alert" aria-live="polite"></div>
+
+        <!-- Submit button -->
+        <button type="submit" id="login-btn" class="btn btn--primary" aria-label="Sign in to MindFit Loop">
+          <span class="btn__label">Sign In</span>
+          <!-- Loading spinner (hidden by default) -->
+          <span class="btn__spinner" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </span>
+        </button>
+
+      </form>
+
+      <!-- Divider -->
+      <div class="login__divider" aria-hidden="true">
+        <span></span>
+        <small>or</small>
+        <span></span>
+      </div>
+
+      <!-- Guest button -->
+      <button type="button" id="guest-btn" class="btn btn--ghost" aria-label="Continue as guest">
+        Continue as Guest
+      </button>
+
+      <!-- Footer note -->
+      <p class="login__footer-note">
+        By signing in you agree to our
+        <a href="#" class="login__link">Terms</a> &amp;
+        <a href="#" class="login__link">Privacy</a>.
+      </p>
+
+    </div><!-- /.login__card -->
+
+    <!-- Ambient glow orbs -->
+    <div class="login__orb login__orb--1" aria-hidden="true"></div>
+    <div class="login__orb login__orb--2" aria-hidden="true"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE TRANSITION OVERLAY
+  ════════════════════════════════════════════ -->
+  <div id="page-overlay" class="page-overlay" aria-hidden="true"></div>
+
+  <script src="login.js"></script>
+</body>
+</html>
